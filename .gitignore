@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+obj/
+build_output.txt
+register_output.txt
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# Python (unrelated scripts)
+*.py
+__pycache__/
+deliverables/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Secrets / config
+config.json

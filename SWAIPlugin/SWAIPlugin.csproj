@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>SWAIPlugin</AssemblyName>
+    <RootNamespace>SWAIPlugin</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <LangVersion>8.0</LangVersion>
+    <!-- 编译后自动注册 COM（需要管理员权限） -->
+    <!-- <RegisterForComInterop>true</RegisterForComInterop> -->
+  </PropertyGroup>
+
+  <!-- ========================================================
+       SolidWorks 安装目录（根据实际版本修改）
+       常见路径：
+         C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS
+         C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS 2024
+       ======================================================== -->
+  <PropertyGroup>
+    <SWDir Condition="'$(SWDir)'==''">D:\Program Files\SOLIDWORKS Corp20\SOLIDWORKS</SWDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <!-- SolidWorks 互操作程序集，不嵌入到输出 DLL 中 -->
+    <Reference Include="SolidWorks.Interop.sldworks">
+      <HintPath>$(SWDir)\api\redist\SolidWorks.Interop.sldworks.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swconst">
+      <HintPath>$(SWDir)\api\redist\SolidWorks.Interop.swconst.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="SolidWorks.Interop.swpublished">
+      <HintPath>$(SWDir)\api\redist\SolidWorks.Interop.swpublished.dll</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- JSON 解析 -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>
